@@ -3,181 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monopoli Nusantara: Perebutan Kota — Main Gratis di Browser</title>
-<meta name="description" content="Game monopoli multiplayer 2–8 pemain di browser. Mode Nusantara dengan peran rahasia & event kota, atau mode Klasik monopoli biasa. Tanpa install, tanpa akun.">
+<title>Game muyassir22 — Monopoli & Ular Tangga Nusantara</title>
+<meta name="description" content="Daftar game multiplayer gratis di browser buatan muyassir22: Monopoli Nusantara dan Ular Tangga Nusantara. Tanpa install, tanpa akun.">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: radial-gradient(1100px 600px at 50% -10%, #3b2a7a 0%, #141033 55%, #0b0820 100%);
-    color: #f3f0ff; min-height: 100vh;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 70px; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .logo { font-weight: 900; letter-spacing: .04em; }
-  .logo span { color: #ffc338; }
-  .nav a { color: #cfc6ff; text-decoration: none; margin-left: 18px; font-weight: 600; }
-  .nav a:hover { color: #fff; }
-  .hero { text-align: center; padding: 56px 0 30px; }
-  .badge {
-    display: inline-block; padding: 6px 14px; border-radius: 999px;
-    background: rgba(139,92,246,.25); border: 1px solid rgba(167,139,250,.6);
-    font-size: .85rem; font-weight: 700; color: #ddd3ff;
-  }
-  h1 {
-    font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; margin: 18px 0 6px;
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #f3f0ff; min-height: 100vh;
+    background: radial-gradient(1100px 600px at 50% -10%, #2e2470 0%, #141033 55%, #0b0820 100%); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 70px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .logo { font-weight: 950; font-size: 1.2rem; } .logo span { color: #ffc338; }
+  nav a { color: #cfc6ff; text-decoration: none; margin-left: 18px; font-weight: 700; }
+  nav a:hover { color: #fff; }
+  .hero { text-align: center; padding: 54px 0 10px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.08; font-weight: 950;
     background: linear-gradient(92deg, #ffe29a, #ffc338 45%, #ff9f43);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    font-weight: 950; letter-spacing: .01em;
-  }
-  .sub { font-size: clamp(1rem, 2.4vw, 1.25rem); color: #d9d2ff; max-width: 720px; margin: 10px auto 28px; line-height: 1.55; }
-  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 16px 34px; border-radius: 16px; font-weight: 900;
-    font-size: 1.08rem; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease;
-  }
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #d9d2ff; font-size: 1.12rem; line-height: 1.6; max-width: 640px; margin: 16px auto 0; }
+  h2 { font-size: 1.55rem; margin: 48px 0 18px; }
+  .game-list { display: flex; flex-direction: column; gap: 22px; }
+  .game { display: grid; grid-template-columns: 300px 1fr; gap: 0; overflow: hidden;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(167,139,250,.35); border-radius: 22px; }
+  @media (max-width: 720px) { .game { grid-template-columns: 1fr; } }
+  .game img { width: 100%; height: 100%; min-height: 210px; object-fit: cover; display: block; }
+  .game-body { padding: 24px 26px; }
+  .game-body h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: .78rem;
+    font-weight: 900; vertical-align: middle; margin-left: 8px; }
+  .badge-new { background: #22c55e; color: #fff; }
+  .badge-players { background: rgba(139,92,246,.3); color: #ddd3ff; border: 1px solid rgba(167,139,250,.6); }
+  .game-body p { color: #d9d2ff; line-height: 1.6; margin: 8px 0 14px; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tag { background: rgba(255,255,255,.08); border: 1px solid rgba(167,139,250,.3);
+    padding: 5px 12px; border-radius: 999px; font-size: .86rem; font-weight: 700; color: #e6e0ff; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: 14px; font-weight: 900;
+    text-decoration: none; transition: transform .15s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-play { background: linear-gradient(92deg, #22c55e, #16a34a); color: #fff; box-shadow: 0 14px 34px rgba(34,197,94,.35); }
-  .btn-ghost { background: rgba(255,255,255,.07); color: #efeaff; border: 1px solid rgba(167,139,250,.55); }
-  .note { margin-top: 14px; color: #a99fe0; font-size: .92rem; }
-  .shot {
-    margin: 40px auto 8px; max-width: 920px; border-radius: 22px; overflow: hidden;
-    border: 1px solid rgba(167,139,250,.45); box-shadow: 0 30px 70px rgba(0,0,0,.55);
-  }
-  .shot img { width: 100%; display: block; }
-  h2 { font-size: 1.7rem; margin: 54px 0 18px; text-align: center; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card {
-    background: rgba(255,255,255,.05); border: 1px solid rgba(167,139,250,.28);
-    border-radius: 18px; padding: 20px;
-  }
-  .card .icon { font-size: 1.9rem; }
-  .card h3 { margin: 10px 0 6px; font-size: 1.08rem; }
-  .card p { color: #c9c1f5; line-height: 1.55; font-size: .96rem; }
-  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .mode { border-radius: 20px; padding: 24px; }
-  .mode.nusantara { background: linear-gradient(150deg, rgba(124,58,237,.4), rgba(76,29,149,.25)); border: 1px solid rgba(167,139,250,.6); }
-  .mode.klasik { background: linear-gradient(150deg, rgba(245,158,11,.32), rgba(146,64,14,.22)); border: 1px solid rgba(251,191,36,.55); }
-  .mode h3 { font-size: 1.35rem; margin-bottom: 8px; }
-  .mode ul { padding-left: 20px; color: #e6e0ff; line-height: 1.7; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: center; }
-  .step .num {
-    width: 46px; height: 46px; margin: 0 auto 10px; border-radius: 50%;
-    background: linear-gradient(140deg, #ffc338, #ff9f43); color: #2a1a00;
-    font-weight: 950; font-size: 1.25rem; display: flex; align-items: center; justify-content: center;
-  }
-  .final { text-align: center; margin-top: 60px; padding: 40px 20px; border-radius: 24px;
-    background: rgba(255,255,255,.05); border: 1px solid rgba(167,139,250,.35); }
-  footer { text-align: center; color: #8f86c9; margin-top: 46px; font-size: .9rem; line-height: 1.7; }
-  footer a { color: #cfc6ff; }
+  .btn-play { background: linear-gradient(92deg, #22c55e, #16a34a); color: #fff; box-shadow: 0 12px 28px rgba(34,197,94,.3); }
+  .btn-detail { background: rgba(255,255,255,.08); color: #efeaff; border: 1px solid rgba(167,139,250,.55); }
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .step { background: rgba(255,255,255,.05); border: 1px solid rgba(167,139,250,.28);
+    border-radius: 18px; padding: 20px; text-align: center; }
+  .step .num { width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%;
+    background: linear-gradient(140deg, #ffc338, #ff9f43); color: #2a1a00; font-weight: 950;
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+  .step p { color: #c9c1f5; line-height: 1.55; margin-top: 6px; }
+  footer { text-align: center; color: #8f86c9; margin-top: 52px; font-size: .92rem; line-height: 1.7; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">🎲 MONOPOLI <span>NUSANTARA</span></div>
-    <nav class="nav">
-      <a href="#game">Game</a>
-      <a href="#fitur">Fitur</a>
-      <a href="#mode">Mode</a>
-      <a href="#cara">Cara Main</a>
-      <a href="https://monopoli-nusantara-production.up.railway.app/">Main</a>
+    <div class="logo">🎮 GAME <span>MUYASSIR22</span></div>
+    <nav>
+      <a href="#daftar">Daftar Game</a>
+      <a href="monopoli.html">Monopoli</a>
+      <a href="ular-tangga.html">Ular Tangga</a>
     </nav>
   </header>
 
   <section class="hero">
-    <span class="badge">👥 Multiplayer 2–8 pemain • Tanpa install • Tanpa akun</span>
-    <h1>PEREBUTAN KOTA</h1>
-    <p class="sub">Monopoli multiplayer di browser dengan papan kota Indonesia yang selalu berubah.
-      Beli aset, bangun distrik, negosiasi dengan teman, dan jadi penguasa kota —
-      atau main mode Klasik monopoli biasa lengkap dengan penjara, bandara, dan kartu kocak.</p>
-    <div class="cta">
-      <a class="btn btn-play" href="https://monopoli-nusantara-production.up.railway.app/">▶️ Main Sekarang Gratis</a>
-      <a class="btn btn-ghost" href="#cara">Cara Main</a>
-    </div>
-    <p class="note">Buat room, bagikan kodenya, teman langsung gabung dari HP atau laptop.</p>
-    <div class="shot"><img src="board.png" alt="Papan permainan Monopoli Nusantara"></div>
+    <h1>Main bareng teman,<br>langsung dari browser</h1>
+    <p class="sub">Game papan multiplayer buatan muyassir22. Tanpa install, tanpa akun —
+      buat room, bagikan kodenya, teman langsung gabung dari HP atau laptop.</p>
   </section>
 
-  <h2 id="game">🎮 Pilih game</h2>
-  <div class="modes">
-    <div class="mode nusantara">
-      <h3>🎲 Monopoli Nusantara</h3>
-      <ul>
-        <li>Multiplayer 2–8 pemain, papan kota dinamis</li>
-        <li>Mode Nusantara (peran rahasia, event, intrik) &amp; 🎩 Klasik</li>
-        <li>Papan 2D &amp; 3D, negosiasi, lelang, bot 3 level</li>
-      </ul>
-      <p style="margin-top:16px"><a class="btn btn-play" href="https://monopoli-nusantara-production.up.railway.app/">▶️ Main Monopoli</a></p>
-    </div>
-    <div class="mode klasik">
-      <h3>🐍 Ular Tangga Nusantara <span style="font-size:.8rem;background:#22c55e;color:#fff;padding:3px 10px;border-radius:999px;vertical-align:middle">BARU</span></h3>
-      <ul>
-        <li>Balapan sederhana 2–8 pemain ke kotak 100</li>
-        <li>🪜 Tangga, 🐍 ular, ⭐ bintang, 🌧️ hujan</li>
-        <li>Dapat 6 = lempar lagi, main cepat vs bot atau room teman</li>
-      </ul>
-      <p style="margin-top:16px"><a class="btn btn-play" href="https://monopoli-nusantara-production.up.railway.app/ular.html">▶️ Main Ular Tangga</a></p>
-    </div>
+  <h2 id="daftar">🎲 Daftar Game</h2>
+  <div class="game-list">
+
+    <article class="game">
+      <img src="board.png" alt="Papan Monopoli Nusantara">
+      <div class="game-body">
+        <h3>🎲 Monopoli Nusantara<span class="badge badge-players">2–8 pemain</span></h3>
+        <p>Monopoli multiplayer dengan papan kota Indonesia yang selalu berubah.
+          Beli aset, bangun distrik, negosiasi, lelang, dan jadi penguasa kota.
+          Ada mode Nusantara (peran rahasia, event kota, kartu intrik) dan mode Klasik monopoli biasa.</p>
+        <div class="tags">
+          <span class="tag">🏙️ Mode Nusantara</span><span class="tag">🎩 Mode Klasik</span>
+          <span class="tag">🧊 Papan 2D &amp; 3D</span><span class="tag">🤖 Bot 3 level</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-play" href="https://monopoli-nusantara-production.up.railway.app/">▶️ Main Sekarang</a>
+          <a class="btn btn-detail" href="monopoli.html">📖 Detail &amp; Cara Main</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game">
+      <img src="ular.png" alt="Papan Ular Tangga Nusantara">
+      <div class="game-body">
+        <h3>🐍 Ular Tangga Nusantara<span class="badge badge-new">BARU</span><span class="badge badge-players">2–8 pemain</span></h3>
+        <p>Balapan sederhana ke kotak 100. Naik tangga, hindari ular, rebut bintang.
+          Dapat angka 6 = lempar lagi. Cocok buat main santai bareng teman atau keluarga.</p>
+        <div class="tags">
+          <span class="tag">🪜 Tangga &amp; ular tergambar</span><span class="tag">⭐ Bintang +3</span>
+          <span class="tag">🧊 Papan 2D &amp; 3D</span><span class="tag">🤖 Bot</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-play" href="https://monopoli-nusantara-production.up.railway.app/ular.html">▶️ Main Sekarang</a>
+          <a class="btn btn-detail" href="ular-tangga.html">📖 Detail &amp; Cara Main</a>
+        </div>
+      </div>
+    </article>
+
   </div>
 
-  <h2 id="fitur">🔥 Kenapa beda?</h2>
-  <div class="grid">
-    <div class="card"><div class="icon">🏙️</div><h3>Papan Dinamis</h3>
-      <p>Susunan 24 aset dalam 8 distrik diacak dari seed tiap match. Tidak ada dua permainan yang sama.</p></div>
-    <div class="card"><div class="icon">🎭</div><h3>8 Peran Rahasia</h3>
-      <p>Juragan Tanah, Politikus, Mafia Pasar, Bankir, dan lainnya — masing-masing dengan skill aktif sekali pakai.</p></div>
-    <div class="card"><div class="icon">📰</div><h3>Event Kota</h3>
-      <p>Banjir besar, festival kota, razia pajak, booming perdagangan — harga dan sewa berubah di tengah permainan.</p></div>
-    <div class="card"><div class="icon">🃏</div><h3>Kartu Intrik</h3>
-      <p>Sabotase lawan diam-diam, tapi hati-hati: kamu bisa dilaporkan dan didenda kalau ketahuan.</p></div>
-    <div class="card"><div class="icon">🤝</div><h3>Negosiasi Nyata</h3>
-      <p>Tukar aset, uang, dan kontrak bebas sewa. Semua dieksekusi dan divalidasi server, anti curang.</p></div>
-    <div class="card"><div class="icon">🧊</div><h3>Papan 2D &amp; 3D</h3>
-      <p>Mode datar klasik atau papan 3D yang bisa diputar, di-zoom, dan dilihat dari atas.</p></div>
-    <div class="card"><div class="icon">🔨</div><h3>Lelang Seru</h3>
-      <p>Aset yang dilewatkan bisa dilelang mulai 50% harga — pelelang dapat komisi 20% dari harga jual.</p></div>
-    <div class="card"><div class="icon">🤖</div><h3>Bot 3 Level</h3>
-      <p>Main sendiri melawan bot Mudah, Sedang, atau Sulit yang mikir, jalan, dan negosiasi seperti manusia.</p></div>
+  <h2>🚀 Cara main semua game</h2>
+  <div class="how">
+    <div class="step"><div class="num">1</div><h3>Pilih game</h3><p>Klik Main Sekarang, isi nickname. Tanpa akun, tanpa install.</p></div>
+    <div class="step"><div class="num">2</div><h3>Buat / gabung room</h3><p>Bagikan kode room 6 karakter ke teman, atau main cepat melawan bot.</p></div>
+    <div class="step"><div class="num">3</div><h3>Main bareng</h3><p>Semua giliran, dadu, dan animasi disinkronkan server untuk semua pemain.</p></div>
   </div>
-
-  <h2 id="mode">🎮 Dua gaya permainan</h2>
-  <div class="modes">
-    <div class="mode nusantara">
-      <h3>🏙️ Mode Nusantara</h3>
-      <ul>
-        <li>Peran rahasia + skill aktif</li>
-        <li>Event kota &amp; kartu intrik</li>
-        <li>Kontrak bebas sewa</li>
-        <li>Menang: kuasai distrik, waktu, atau jadi yang terakhir bertahan</li>
-      </ul>
-    </div>
-    <div class="mode klasik">
-      <h3>🎩 Mode Klasik</h3>
-      <ul>
-        <li>Monopoli biasa, tanpa peran &amp; intrik</li>
-        <li>🚔 Penjara, ✈️ Bandara, 👮 Masuk Penjara</li>
-        <li>🎴 Kesempatan &amp; 💝 Dana Umum berisi kartu kocak</li>
-        <li>Gadai, tebus, dan jual aset seperti aslinya</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2 id="cara">🚀 Cara main</h2>
-  <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Buka game</h3><p>Klik Main Sekarang, isi nickname. Tanpa akun, tanpa install.</p></div>
-    <div class="step"><div class="num">2</div><h3>Buat / gabung room</h3><p>Bagikan kode room 6 karakter ke teman, atau main cepat melawan 3 bot.</p></div>
-    <div class="step"><div class="num">3</div><h3>Rebut kotanya</h3><p>Lempar dadu, beli aset, upgrade, negosiasi, dan bangkrutkan lawan.</p></div>
-  </div>
-
-  <section class="final">
-    <h2 style="margin-top:0">Siap jadi penguasa kota? 👑</h2>
-    <p class="sub">Satu klik, langsung main bareng teman di mana pun.</p>
-    <a class="btn btn-play" href="https://monopoli-nusantara-production.up.railway.app/">▶️ Main Sekarang</a>
-  </section>
 
   <footer>
-    Monopoli Nusantara: Perebutan Kota — dibuat oleh muyassir22.<br>
+    Game muyassir22 — Monopoli Nusantara &amp; Ular Tangga Nusantara.<br>
     Game berjalan di server Railway; halaman ini di GitHub Pages.
   </footer>
 </div>
